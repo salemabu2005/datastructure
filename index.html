@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libyana Mobile Phone - Data Structures Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .stack-card { transition: all 0.3s ease; }
+        .stack-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .queue-item { transition: all 0.3s ease; }
+        .queue-item:hover { transform: scale(1.02); }
+        .tree-node { cursor: pointer; transition: all 0.2s ease; }
+        .tree-node:hover { fill: #3b82f6; }
+        .customer-row { transition: all 0.2s ease; }
+        .customer-row:hover { background-color: #f8fafc; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Header -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center mr-3">
+                        <span class="text-blue-600 font-bold text-lg">L</span>
+                    </div>
+                    <h1 class="text-xl font-semibold">Libyana Mobile Phone</h1>
+                </div>
+                <div class="text-sm">Data Structures Management System</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Navigation Links -->
+        <div class="mb-6 flex flex-wrap gap-2">
+            <a href="index.html" class="px-3 py-2 bg-blue-600 text-white rounded">Dashboard</a>
+            <a href="algorithms.html" class="px-3 py-2 bg-gray-200 text-gray-800 rounded">Algorithms</a>
+            <a href="time.html" class="px-3 py-2 bg-gray-200 text-gray-800 rounded">Time-Based</a>
+            <a href="graph.html" class="px-3 py-2 bg-gray-200 text-gray-800 rounded">Graph</a>
+            <a href="performance.html" class="px-3 py-2 bg-gray-200 text-gray-800 rounded">Performance</a>
+        </div>
+        <!-- Dashboard Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Recent Queries</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="stack-count">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-green-100 text-green-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Service Queue</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="queue-count">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">SIM Cards</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="tree-count">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-orange-100 text-orange-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Customers</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="array-count">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Structure Sections -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Stack Section - Recent Customer Queries -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        Recent Customer Queries (Stack)
+                    </h2>
+                    <p class="text-gray-600 mt-2">LIFO structure for managing recent customer interactions</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex space-x-4 mb-6">
+                        <button onclick="addQuery()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Add Query
+                        </button>
+                        <button onclick="removeQuery()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            Remove Top
+                        </button>
+                        <button onclick="viewAllQueries()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                            View All
+                        </button>
+                    </div>
+                    <div id="stack-visualization" class="min-h-64 bg-gray-50 rounded-lg p-4">
+                        <!-- Stack visualization will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Queue Section - Service Lines -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Service Lines (Queue)
+                    </h2>
+                    <p class="text-gray-600 mt-2">FIFO structure for customer service management</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex space-x-4 mb-6">
+                        <button onclick="addCustomer()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            Add Customer
+                        </button>
+                        <button onclick="serveCustomer()" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+                            Serve Customer
+                        </button>
+                        <button onclick="addVIPCustomer()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            Add VIP
+                        </button>
+                    </div>
+                    <div id="queue-visualization" class="min-h-64 bg-gray-50 rounded-lg p-4">
+                        <!-- Queue visualization will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Binary Tree Section - SIM Card Storage -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        SIM Card Storage (Binary Tree)
+                    </h2>
+                    <p class="text-gray-600 mt-2">Hierarchical structure for efficient SIM card management</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex space-x-4 mb-6">
+                        <button onclick="addSIMCard()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            Add SIM
+                        </button>
+                        <button onclick="searchSIMCard()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Search SIM
+                        </button>
+                        <button onclick="deleteSIMCard()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            Delete SIM
+                        </button>
+                    </div>
+                    <div id="tree-visualization" class="min-h-64 bg-gray-50 rounded-lg p-4">
+                        <!-- Tree visualization will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Array/List Section - Customer Records -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        Customer Records (Array/List)
+                    </h2>
+                    <p class="text-gray-600 mt-2">Linear structure for customer data management</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex space-x-4 mb-6">
+                        <button onclick="addCustomerRecord()" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+                            Add Customer
+                        </button>
+                        <button onclick="searchCustomerRecord()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Search
+                        </button>
+                        <button onclick="deleteCustomerRecord()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            Delete
+                        </button>
+                    </div>
+                    <div id="array-visualization" class="min-h-64 bg-gray-50 rounded-lg p-4">
+                        <!-- Array/List visualization will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Visualization Section -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Sorting and Searching Algorithms
+                </h2>
+                <p class="text-gray-600 mt-2">Interactive visualization of sorting and searching algorithms with performance benchmarking</p>
+            </div>
+            <div class="p-6">
+                <!-- Algorithm Controls -->
+                <div id="algorithm-controls"></div>
+                
+                <!-- Algorithm Visualization -->
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <h4 class="text-md font-semibold mb-2">Algorithm Visualization</h4>
+                    <div id="algorithm-visualization" class="border rounded p-4 min-h-[200px] bg-white"></div>
+                </div>
+                
+                <!-- Benchmark Results -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="text-md font-semibold mb-2">Performance Benchmark Results</h4>
+                    <div id="benchmark-results" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 3: Time-Based and Ordered Data Simulation -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Task 3: Time-Based and Ordered Data Simulation
+                </h2>
+                <p class="text-gray-600 mt-2">Customer Registration System with Stack/Queue behavior and time-based ordering</p>
+            </div>
+            <div class="p-6">
+                <!-- Customer Registration Dashboard -->
+                <div id="customer-registration-dashboard" class="mb-8">
+                    <!-- Dashboard will be rendered here -->
+                </div>
+
+                <!-- Time-Based Ordering Controls -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-blue-800">Registration Controls</h3>
+                        <div class="space-y-4">
+                            <button onclick="showCustomerRegistrationForm()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Register New Customer
+                            </button>
+                            <button onclick="startServiceFlowSimulation()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Start Service Flow
+                            </button>
+                            <button onclick="stopServiceFlowSimulation()" class="w-full bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                Stop Service Flow
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-purple-800">Time-Based Search</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Start Time</label>
+                                <input type="datetime-local" id="search-start-time" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">End Time</label>
+                                <input type="datetime-local" id="search-end-time" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            <button onclick="searchByTimestamp()" class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                                Search by Time Range
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time-Based Data Visualizations -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Newest Customers (Stack - LIFO) -->
+                    <div id="newest-customers">
+                        <!-- Newest customers will be rendered here -->
+                    </div>
+
+                    <!-- Service Queue (Queue - FIFO) -->
+                    <div id="oldest-customers">
+                        <!-- Service queue will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Priority Service Flow -->
+                <div class="mb-8">
+                    <div id="service-flow">
+                        <!-- Priority service flow will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Service Flow Simulation -->
+                <div class="mb-8">
+                    <div id="service-flow-simulation">
+                        <!-- Service flow simulation will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Time-Based Analytics -->
+                <div class="mb-8">
+                    <div id="time-based-analytics">
+                        <!-- Time-based analytics will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Timestamp Search Results -->
+                <div id="timestamp-search-results">
+                    <!-- Search results will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 4: Graph and Pathfinding Simulation -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                    </svg>
+                    Task 4: Graph and Pathfinding Simulation
+                </h2>
+                <p class="text-gray-600 mt-2">Interactive graph visualization with BFS, Dijkstra, and A* pathfinding algorithms</p>
+            </div>
+            <div class="p-6">
+                <!-- Graph Statistics -->
+                <div id="graph-stats" class="mb-6">
+                    <!-- Graph statistics will be rendered here -->
+                </div>
+
+                <!-- Pathfinding Controls -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-blue-800">Pathfinding Controls</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Algorithm</label>
+                                <select id="algorithm-select" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="bfs">Breadth-First Search (BFS)</option>
+                                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                                    <option value="astar">A* Algorithm</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Animation Speed</label>
+                                <input type="range" id="animation-speed" min="100" max="2000" value="1000" class="w-full">
+                                <span id="speed-value" class="text-sm text-gray-600">1000ms</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="startPathfinding()" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                    Find Path
+                                </button>
+                                <button onclick="clearPath()" class="flex-1 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-green-800">Graph Management</h3>
+                        <div class="space-y-4">
+                            <button onclick="showAddVertexForm()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Add City/Center
+                            </button>
+                            <button onclick="showAddEdgeForm()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Add Connection
+                            </button>
+                            <button onclick="compareAlgorithms()" class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                                Compare Algorithms
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-800">Instructions</h3>
+                        <div class="text-sm text-yellow-700 space-y-2">
+                            <p>1. Click on a city to select start point</p>
+                            <p>2. Click on another city to select goal</p>
+                            <p>3. Choose algorithm and click "Find Path"</p>
+                            <p>4. Watch the step-by-step animation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graph Visualization -->
+                <div class="mb-6">
+                    <div id="graph-visualization" class="border rounded-lg bg-gray-50">
+                        <!-- Graph will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Path Information -->
+                <div id="path-info" class="mb-6">
+                    <!-- Path information will be rendered here -->
+                </div>
+
+                <!-- Algorithm Results -->
+                <div id="algorithm-results" class="mb-6">
+                    <!-- Algorithm results will be rendered here -->
+                </div>
+
+                <!-- Performance Comparison -->
+                <div id="performance-comparison" class="mb-6">
+                    <!-- Performance comparison will be rendered here -->
+                </div>
+
+                <!-- Algorithm Pseudocode -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">Algorithm Pseudocode</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Breadth-First Search (BFS)</h4>
+                            <div class="bg-white p-4 rounded border text-sm font-mono">
+                                <div>1. Initialize queue with start</div>
+                                <div>2. Mark start as visited</div>
+                                <div>3. While queue not empty:</div>
+                                <div>   a. Dequeue vertex v</div>
+                                <div>   b. If v is goal, return path</div>
+                                <div>   c. For each unvisited neighbor:</div>
+                                <div>      - Mark as visited</div>
+                                <div>      - Set distance and previous</div>
+                                <div>      - Enqueue neighbor</div>
+                                <div>4. Return no path found</div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-600">
+                                <strong>Time:</strong> O(V + E) | <strong>Space:</strong> O(V)
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Dijkstra's Algorithm</h4>
+                            <div class="bg-white p-4 rounded border text-sm font-mono">
+                                <div>1. Initialize priority queue</div>
+                                <div>2. Set all distances to infinity</div>
+                                <div>3. While queue not empty:</div>
+                                <div>   a. Extract min distance vertex</div>
+                                <div>   b. If v is goal, return path</div>
+                                <div>   c. For each neighbor:</div>
+                                <div>      - Calculate new distance</div>
+                                <div>      - If better, update and enqueue</div>
+                                <div>4. Return no path found</div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-600">
+                                <strong>Time:</strong> O((V+E)log V) | <strong>Space:</strong> O(V)
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">A* Algorithm</h4>
+                            <div class="bg-white p-4 rounded border text-sm font-mono">
+                                <div>1. Initialize open set with start</div>
+                                <div>2. Initialize closed set</div>
+                                <div>3. While open set not empty:</div>
+                                <div>   a. Get vertex with lowest f score</div>
+                                <div>   b. If vertex is goal, return path</div>
+                                <div>   c. Move to closed set</div>
+                                <div>   d. For each neighbor:</div>
+                                <div>      - Calculate tentative g score</div>
+                                <div>      - If better, update scores</div>
+                                <div>4. Return no path found</div>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-600">
+                                <strong>Time:</strong> O(b^d) | <strong>Space:</strong> O(b^d)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 5: Performance Analysis, Big-O Benchmarking, and Evaluation -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-900 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Task 5: Performance Analysis, Big-O Benchmarking, and Evaluation
+                </h2>
+                <p class="text-gray-600 mt-2">Comprehensive performance analysis with empirical benchmarking and trade-off evaluation</p>
+            </div>
+            <div class="p-6">
+                <!-- Performance Dashboard -->
+                <div id="performance-dashboard" class="mb-8">
+                    <!-- Performance dashboard will be rendered here -->
+                </div>
+
+                <!-- Benchmark Controls -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-blue-800">Benchmark Controls</h3>
+                        <div class="space-y-3">
+                            <button onclick="runSortingBenchmark()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                Benchmark Sorting
+                            </button>
+                            <button onclick="runSearchingBenchmark()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Benchmark Searching
+                            </button>
+                            <button onclick="runComprehensiveBenchmark()" class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                                Run All Tests
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-green-800">Export & Clear</h3>
+                        <div class="space-y-3">
+                            <button onclick="exportBenchmarkResults()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Export Results
+                            </button>
+                            <button onclick="clearBenchmarkResults()" class="w-full bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                                Clear Results
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-800">Analysis Focus</h3>
+                        <div class="text-sm text-yellow-700 space-y-2">
+                            <p>• Big-O theoretical analysis</p>
+                            <p>• Empirical performance testing</p>
+                            <p>• Memory efficiency evaluation</p>
+                            <p>• UI responsiveness analysis</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-4 text-red-800">Key Metrics</h3>
+                        <div class="text-sm text-red-700 space-y-2">
+                            <p>• Time complexity analysis</p>
+                            <p>• Space complexity evaluation</p>
+                            <p>• Scalability assessment</p>
+                            <p>• Trade-off comparison</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sorting Algorithm Comparison -->
+                <div class="mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800">Sorting Algorithm Performance Comparison</h3>
+                        <div id="sorting-comparison-chart" class="h-96">
+                            <!-- Sorting comparison chart will be rendered here -->
+                        </div>
+                        <div id="sorting-results" class="mt-6">
+                            <!-- Sorting results table will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Searching Algorithm Comparison -->
+                <div class="mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800">Searching Algorithm Performance Comparison</h3>
+                        <div id="searching-comparison-chart" class="h-96">
+                            <!-- Searching comparison chart will be rendered here -->
+                        </div>
+                        <div id="searching-results" class="mt-6">
+                            <!-- Searching results table will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trade-off Analysis -->
+                <div class="mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800">Data Structure Trade-off Analysis</h3>
+                        <div id="tradeoff-analysis">
+                            <!-- Trade-off analysis will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Results -->
+                <div class="mb-8">
+                    <div id="comprehensive-results">
+                        <!-- Comprehensive results will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Performance Comparison Table -->
+                <div class="mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800">Detailed Benchmark Results</h3>
+                        <div id="benchmark-results-table">
+                            <!-- Benchmark results table will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Big-O Notation Reference -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">Big-O Notation Reference</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded border">
+                            <h4 class="font-semibold text-gray-800 mb-2">O(1) - Constant</h4>
+                            <div class="text-sm text-gray-600">
+                                <div>• Array access</div>
+                                <div>• Stack push/pop</div>
+                                <div>• Hash table lookup</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded border">
+                            <h4 class="font-semibold text-gray-800 mb-2">O(log n) - Logarithmic</h4>
+                            <div class="text-sm text-gray-600">
+                                <div>• Binary search</div>
+                                <div>• Balanced tree operations</div>
+                                <div>• Heap operations</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded border">
+                            <h4 class="font-semibold text-gray-800 mb-2">O(n) - Linear</h4>
+                            <div class="text-sm text-gray-600">
+                                <div>• Linear search</div>
+                                <div>• Array traversal</div>
+                                <div>• Tree traversal</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded border">
+                            <h4 class="font-semibold text-gray-800 mb-2">O(n log n) - Linearithmic</h4>
+                            <div class="text-sm text-gray-600">
+                                <div>• Merge sort</div>
+                                <div>• Quick sort (average)</div>
+                                <div>• Heap sort</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded border">
+                            <h4 class="font-semibold text-gray-800 mb-2">O(n²) - Quadratic</h4>
+                            <div class="text-sm text-gray-600">
+                                <div>• Bubble sort</div>
+                                <div>• Selection sort</div>
+                                <div>• Nested loops</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded border">
+                            <h4 class="font-semibold text-gray-800 mb-2">O(2ⁿ) - Exponential</h4>
+                            <div class="text-sm text-gray-600">
+                                <div>• Fibonacci (naive)</div>
+                                <div>• Tower of Hanoi</div>
+                                <div>• Subset generation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-900">Performance Metrics & Complexity Analysis</h2>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <h3 class="font-semibold text-gray-900 mb-2">Stack Operations</h3>
+                        <div class="space-y-1 text-sm text-gray-600">
+                            <div>Push: O(1)</div>
+                            <div>Pop: O(1)</div>
+                            <div>Peek: O(1)</div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-semibold text-gray-900 mb-2">Queue Operations</h3>
+                        <div class="space-y-1 text-sm text-gray-600">
+                            <div>Enqueue: O(1)</div>
+                            <div>Dequeue: O(1)</div>
+                            <div>Peek: O(1)</div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-semibold text-gray-900 mb-2">Tree Operations</h3>
+                        <div class="space-y-1 text-sm text-gray-600">
+                            <div>Insert: O(log n)</div>
+                            <div>Search: O(log n)</div>
+                            <div>Delete: O(log n)</div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-semibold text-gray-900 mb-2">Array Operations</h3>
+                        <div class="space-y-1 text-sm text-gray-600">
+                            <div>Access: O(1)</div>
+                            <div>Insert: O(n)</div>
+                            <div>Delete: O(n)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding data -->
+    <div id="modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+                <div class="p-6">
+                    <h3 id="modal-title" class="text-lg font-semibold text-gray-900 mb-4"></h3>
+                    <div id="modal-content"></div>
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button onclick="closeModal()" class="px-4 py-2 text-gray-600 hover:text-gray-800">Cancel</button>
+                        <button id="modal-confirm" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dataStructures.js"></script>
+    <script src="js/visualizations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/algorithms.js"></script>
+    <script src="js/testing.js"></script>
+    <script src="js/timeBasedDataStructures.js"></script>
+    <script src="js/timeBasedVisualizations.js"></script>
+    <script src="js/timeBasedMain.js"></script>
+    <script src="js/graphDataStructures.js"></script>
+    <script src="js/graphVisualizations.js"></script>
+    <script src="js/graphMain.js"></script>
+    <script src="js/performanceAnalysis.js"></script>
+    <script src="js/performanceVisualizations.js"></script>
+    <script src="js/performanceMain.js"></script>
+</body>
+</html>
